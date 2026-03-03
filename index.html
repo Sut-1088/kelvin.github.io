@@ -1,0 +1,94 @@
+{
+ "cells": [
+  {
+   "cell_type": "code",
+   "execution_count": 2,
+   "id": "f0e3c579-d3a0-48ce-8af0-507c76172fa6",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Encrypted: D pdq\n",
+      "Decrypted: A man\n"
+     ]
+    }
+   ],
+   "source": [
+    "def easyEncrypt(sentence, shift, direction):\n",
+    "    result = \"\"\n",
+    "\n",
+    "    for char in sentence:\n",
+    "        if char.isalpha():\n",
+    "            base = ord('A') if char.isupper() else ord('a')\n",
+    "            shift = shift % 26\n",
+    "            \n",
+    "            if direction == 'r':  \n",
+    "                new_char = chr((ord(char) - base + shift) % 26 + base)\n",
+    "            elif direction == 'l': \n",
+    "                new_char = chr((ord(char) - base - shift) % 26 + base)\n",
+    "            else:\n",
+    "                raise ValueError(\"Direction must be 'l' or 'r'\")\n",
+    "            \n",
+    "            result += new_char\n",
+    "        else:\n",
+    "            result += char\n",
+    "\n",
+    "    return result\n",
+    "\n",
+    "\n",
+    "def easyDecrypt(sentence, shift, direction):\n",
+    "    if direction == 'r':\n",
+    "        return easyEncrypt(sentence, shift, 'l')\n",
+    "    elif direction == 'l':\n",
+    "        return easyEncrypt(sentence, shift, 'r')\n",
+    "    else:\n",
+    "        raise ValueError(\"Direction must be 'l' or 'r'\")\n",
+    "text = \"A man\"\n",
+    "encrypted = easyEncrypt(text, 3, 'r')\n",
+    "print(\"Encrypted:\", encrypted)  \n",
+    "\n",
+    "decrypted = easyDecrypt(encrypted, 3, 'r')\n",
+    "print(\"Decrypted:\", decrypted) "
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "b5045320-efe4-4b55-8222-595a77dbe2c1",
+   "metadata": {},
+   "outputs": [],
+   "source": []
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "bbb5f2f7-33e9-4af4-9374-9d2d01517498",
+   "metadata": {},
+   "outputs": [],
+   "source": []
+  }
+ ],
+ "metadata": {
+  "kernelspec": {
+   "display_name": "anaconda-panel-2023.05-py310",
+   "language": "python",
+   "name": "conda-env-anaconda-panel-2023.05-py310-py"
+  },
+  "language_info": {
+   "codemirror_mode": {
+    "name": "ipython",
+    "version": 3
+   },
+   "file_extension": ".py",
+   "mimetype": "text/x-python",
+   "name": "python",
+   "nbconvert_exporter": "python",
+   "pygments_lexer": "ipython3",
+   "version": "3.11.5"
+  }
+ },
+ "nbformat": 4,
+ "nbformat_minor": 5
+}
